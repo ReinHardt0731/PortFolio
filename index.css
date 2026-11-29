@@ -100,9 +100,9 @@ h1, h2, h3, p { margin-top: 0; }
 .profile-skill-panel::before { opacity: .5; transform: scale(1.02); }
 .profile-skill-panel::after { background: linear-gradient(90deg, rgba(10, 17, 28, .72), rgba(10, 17, 28, .28)); }
 .profile-skill-panel[data-skill-art="cad"]::before { background-image: radial-gradient(ellipse at 78% 25%, rgba(117, 176, 215, .28), transparent 36%), linear-gradient(135deg, transparent 47%, rgba(193, 216, 232, .2) 48%, transparent 49%), repeating-linear-gradient(0deg, transparent 0 27px, rgba(151, 181, 208, .13) 28px), repeating-linear-gradient(90deg, transparent 0 27px, rgba(151, 181, 208, .13) 28px); }
-.profile-skill-panel[data-skill-art="python"]::before { background-image: radial-gradient(ellipse at 80% 20%, rgba(211, 239, 102, .18), transparent 42%), linear-gradient(90deg, rgba(211, 239, 102, .34) 2px, transparent 2px), repeating-linear-gradient(0deg, transparent 0 22px, rgba(145, 179, 207, .16) 23px 24px); background-size: auto, 100% 100%, 100% 24px; }
-.profile-skill-panel[data-skill-art="cfd"]::before { background-image: radial-gradient(ellipse at 75% 50%, rgba(75, 152, 205, .2), transparent 58%), repeating-radial-gradient(ellipse at 75% 50%, transparent 0 18px, rgba(121, 190, 224, .2) 19px 20px, transparent 21px 33px); }
-.profile-skill-panel[data-skill-art="writing"]::before { background-image: linear-gradient(90deg, transparent 0 18%, rgba(211, 239, 102, .24) 18% 19%, transparent 19%), repeating-linear-gradient(0deg, transparent 0 19px, rgba(166, 190, 210, .16) 20px 21px), radial-gradient(ellipse at 82% 22%, rgba(136, 164, 198, .18), transparent 46%); }
+.profile-skill-panel[data-skill-art="python"]::before { background-image: radial-gradient(ellipse at 80% 20%, rgba(211, 239, 102, .18), transparent 42%); }
+.profile-skill-panel[data-skill-art="cfd"]::before { background-image: radial-gradient(ellipse at 75% 50%, rgba(75, 152, 205, .2), transparent 58%); }
+.profile-skill-panel[data-skill-art="writing"]::before { background-image: radial-gradient(ellipse at 82% 22%, rgba(136, 164, 198, .18), transparent 46%); }
 .profile-skill-panel.is-active::before { opacity: .82; transform: scale(1); }
 .profile-skill-panel:hover, .profile-skill-panel:focus-within { border-color: rgba(211, 239, 102, .65); }
 .profile-skill-panel.is-active { flex-grow: 3.8; justify-content: flex-start; align-items: stretch; border-color: rgba(211, 239, 102, .55); background: linear-gradient(145deg, rgba(30, 46, 66, .96), rgba(11, 18, 30, .98)); color: var(--ink); }
@@ -334,6 +334,36 @@ h1, h2, h3, p { margin-top: 0; }
 .drawing-group-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 14px; }
 .drawing-group-heading h4 { margin: 7px 0 0; color: #e8ebef; font-size: 16px; font-weight: 500; letter-spacing: -.025em; }
 .drawing-group-heading > p { margin: 0 0 2px; color: #8997a8; font-size: 10px; }
+.cad-models-subheading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 30px 0 13px; }
+.cad-models-subheading h4 { margin: 7px 0 0; color: #e8ebef; font-size: 15px; font-weight: 500; }
+.cad-models-subheading > p { margin: 0 0 2px; color: #8997a8; font-size: 9px; }
+.cad-model-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cad-model-card { min-width: 0; overflow: hidden; border: 1px solid rgba(199, 217, 239, .19); background: linear-gradient(145deg, #1a293e, #121e30); }
+.cad-model-card-heading, .cad-model-card-footer { min-height: 35px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px; color: #99a7b9; font: 8px var(--mono); letter-spacing: .055em; }
+.cad-model-card-heading { border-bottom: 1px solid rgba(199, 217, 239, .14); }
+.cad-model-card-heading a { color: var(--accent); white-space: nowrap; }
+.cad-model-card-footer { min-height: 31px; border-top: 1px solid rgba(199, 217, 239, .14); font-size: 7px; }
+.cad-model-card-footer i { color: var(--accent); font-style: normal; }
+.cad-stl-viewer { min-height: 280px; }
+.gear-feature-card { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1.45fr) minmax(190px, .55fr); align-items: stretch; overflow: hidden; border: 1px solid rgba(202, 218, 237, .25); background: linear-gradient(115deg, #1c2a3d, #172438); }
+.gear-feature-card:hover, .gear-feature-card:focus-within { border-color: rgba(211, 239, 102, .62); }
+.gear-drawing-preview { min-height: 280px; aspect-ratio: auto; }
+.gear-drawing-preview img { transition: opacity .18s ease; }
+.project-model-viewer.gear-model-viewer { position: absolute; inset: 0; z-index: 1; min-height: 0; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+.gear-feature-card:hover .gear-model-viewer, .gear-feature-card:focus-within .gear-model-viewer, .gear-feature-card.is-model-preview-active .gear-model-viewer, .gear-feature-card.is-model-selected .gear-model-viewer { opacity: 1; pointer-events: auto; }
+.gear-feature-card:hover .gear-drawing-preview > img, .gear-feature-card:focus-within .gear-drawing-preview > img, .gear-feature-card.is-model-preview-active .gear-drawing-preview > img, .gear-feature-card.is-model-selected .gear-drawing-preview > img { opacity: 0; }
+.gear-feature-card.is-model-selected .gear-preview-hint, .gear-feature-card:hover .gear-preview-hint, .gear-feature-card:focus-within .gear-preview-hint, .gear-feature-card.is-model-preview-active .gear-preview-hint { opacity: 0; }
+.gear-preview-hint { z-index: 2; }
+.gear-feature-copy { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: clamp(16px, 2.5vw, 28px); }
+.gear-feature-copy .drawing-label { padding: 0; grid-template-columns: 1fr auto; gap: 10px; }
+.gear-feature-copy .drawing-label > span:first-child { grid-column: 1 / -1; }
+.gear-feature-copy .drawing-label b { color: #f0f1ee; font-size: clamp(16px, 2vw, 21px); letter-spacing: -.03em; white-space: normal; }
+.gear-feature-copy p { margin: 15px 0 18px; color: #a8b4c3; font-size: 11px; line-height: 1.7; }
+.gear-feature-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.gear-feature-actions button { min-height: 32px; padding: 0 10px; border: 1px solid rgba(199, 217, 239, .24); background: rgba(12, 22, 36, .72); color: #dce4ed; cursor: pointer; font: 7px var(--mono); letter-spacing: .05em; }
+#gear-error button, #aircraft1-error button, #aircraft2-error button { min-height: 28px; padding: 0 9px; border: 1px solid rgba(199, 217, 239, .3); background: rgba(12, 22, 36, .72); color: #dce4ed; cursor: pointer; font: 7px var(--mono); letter-spacing: .05em; }
+.gear-feature-actions button:hover, .gear-feature-actions button:focus-visible, .gear-feature-actions button[aria-pressed="true"], #gear-error button:hover, #gear-error button:focus-visible, #aircraft1-error button:hover, #aircraft1-error button:focus-visible, #aircraft2-error button:hover, #aircraft2-error button:focus-visible { border-color: var(--accent); color: var(--accent); }
+.gear-feature-actions button:focus-visible, #gear-error button:focus-visible, #aircraft1-error button:focus-visible, #aircraft2-error button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .drawing-gallery { display: grid; gap: 14px; }
 .aircraft-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .exercise-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -672,6 +702,13 @@ dialog::backdrop { background: rgba(5, 10, 17, .8); backdrop-filter: blur(4px); 
   .drawing-group-heading { align-items: start; flex-direction: column; gap: 5px; }
   .drawing-group-heading h4 { font-size: 15px; }
   .drawing-group-heading > p { font-size: 9px; }
+  .cad-models-subheading { align-items: start; flex-direction: column; gap: 5px; }
+  .cad-model-gallery { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cad-stl-viewer { min-height: 240px; }
+  .gear-feature-card { grid-template-columns: minmax(0, 1fr); }
+  .gear-drawing-preview { min-height: 0; aspect-ratio: 4 / 3; }
+  .gear-feature-copy { padding: 16px 12px; }
+  .gear-feature-copy .drawing-label b { font-size: 15px; }
   .aircraft-gallery, .exercise-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .drawing-card-featured { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
   .drawing-card-featured .drawing-preview { aspect-ratio: 4 / 3; min-height: 0; }
@@ -739,7 +776,7 @@ dialog::backdrop { background: rgba(5, 10, 17, .8); backdrop-filter: blur(4px); 
 
 }
 
-.profile-skill-panel[data-skill-art="web"]::before { background-image: radial-gradient(ellipse at 76% 24%, rgba(112, 184, 213, .22), transparent 42%), linear-gradient(90deg, transparent 49.6%, rgba(211, 239, 102, .22) 50%, transparent 50.4%), repeating-linear-gradient(0deg, transparent 0 23px, rgba(151, 181, 208, .14) 24px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(151, 181, 208, .14) 24px); }
+.profile-skill-panel[data-skill-art="web"]::before { background-image: radial-gradient(ellipse at 76% 24%, rgba(112, 184, 213, .22), transparent 42%); }
 @media (max-width: 800px) { .profile-skill-deck { height: 548px; } }
 
 .profile-skill-panel[data-skill-art="web"] .profile-skill-tools { grid-template-columns: repeat(5, minmax(0, 1fr)); }

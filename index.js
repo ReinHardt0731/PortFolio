@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 function collapseProjectDetails() {
@@ -1035,6 +1036,191 @@ async function startUavViewer() {
   reset.addEventListener("click", () => resetProjectCamera("uav-viewer"));
 }
 
+const startedStlViewers = new Set();
+
+async function startStlProjectViewer(viewerId, modelUrl, modelName) {
+  if (startedStlViewers.has(viewerId)) return;
+  startedStlViewers.add(viewerId);
+  const viewer = document.getElementById(viewerId);
+  const canvas = document.getElementById(`${viewerId}-canvas`);
+  const loading = document.getElementById(`${viewerId}-loading`);
+  const loadingText = document.getElementById(`${viewerId}-loading-text`);
+  const progress = document.getElementById(`${viewerId}-progress`);
+  const error = document.getElementById(`${viewerId}-error`);
+  const reset = document.getElementById(`${viewerId}-reset`);
+  let state;
+  let timeoutId;
+  try {
+    state = projectViewerStates.find((entry) => entry.viewer === viewer) || createProjectViewport(canvas, viewer, renderSingleProjectModel);
+    loading.hidden = false;
+    error.hidden = true;
+    reset.disabled = true;
+    loadingText.textContent = `Preparing ${modelName} model...`;
+    const geometry = await Promise.race([
+      new Promise((resolve, reject) => {
+        new STLLoader().load(modelUrl, resolve, (event) => {
+          const status = event.lengthComputable && event.total > 0
+            ? `${modelName} ${Math.round((event.loaded / event.total) * 100)}%`
+            : `Loading ${modelName}`;
+          loadingText.textContent = `${status}...`;
+          updateLoadingProgress(progress, status);
+        }, reject);
+      }),
+      new Promise((resolve, reject) => {
+        timeoutId = window.setTimeout(() => reject(new Error(`${modelName} model loading timed out.`)), 20000);
+      }),
+    ]);
+    window.clearTimeout(timeoutId);
+    geometry.computeVertexNormals();
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0x9eafc2, metalness: 0.24, roughness: 0.62 }));
+    const root = new THREE.Group();
+    root.add(mesh);
+    state.scene.add(root);
+    state.roots = [root];
+    fitProjectModelToViewport(state, root, 0.88);
+    state.ready = true;
+    loading.hidden = true;
+    reset.disabled = false;
+    reset.hidden = false;
+    renderSingleProjectModel(state);
+  } catch (loadError) {
+    window.clearTimeout(timeoutId);
+    console.error(`${modelName} STL preview unavailable:`, loadError);
+    const errorDetail = document.getElementById(`${viewerId}-error-detail`);
+    if (errorDetail) errorDetail.textContent = loadError?.message ? `(${loadError.message})` : "";
+    if (state) state.ready = false;
+    loading.hidden = true;
+    error.hidden = false;
+    reset.disabled = true;
+    reset.hidden = true;
+  }
+}
+
+function installStlProjectViewer(viewerId, modelUrl, modelName) {
+  const viewer = document.getElementById(viewerId);
+  const card = viewer?.closest(".cad-model-card");
+  const retry = document.getElementById(`${viewerId}-retry`);
+  const error = document.getElementById(`${viewerId}-error`);
+  const loading = document.getElementById(`${viewerId}-loading`);
+  const loadingText = document.getElementById(`${viewerId}-loading-text`);
+  if (!viewer || !card || !retry || !error || !loading || !loadingText) return;
+  const start = () => { void startStlProjectViewer(viewerId, modelUrl, modelName); };
+  observeProjectViewer(viewer, start);
+  card.addEventListener("pointerenter", start);
+  card.addEventListener("focusin", start);
+  retry.addEventListener("click", () => {
+    startedStlViewers.delete(viewerId);
+    const errorDetail = document.getElementById(`${viewerId}-error-detail`);
+    if (errorDetail) errorDetail.textContent = "";
+    error.hidden = true;
+    loadingText.textContent = `Preparing ${modelName} model...`;
+    loading.hidden = false;
+    start();
+  });
+}
+let landingGearViewerStarted = false;
+
+async function startLandingGearViewer() {
+  if (landingGearViewerStarted) return;
+  landingGearViewerStarted = true;
+  const viewer = document.querySelector("#gear-viewer");
+  const canvas = document.querySelector("#gear-canvas");
+  const loading = document.querySelector("#gear-loading");
+  const loadingText = document.querySelector("#gear-loading-text");
+  const error = document.querySelector("#gear-error");
+  const errorDetail = document.querySelector("#gear-error-detail");
+  const reset = document.querySelector("#gear-reset");
+  let state;
+  let timeoutId;
+  try {
+    state = projectViewerStates.find((entry) => entry.viewer === viewer) || createProjectViewport(canvas, viewer, renderSingleProjectModel);
+    loading.hidden = false;
+    error.hidden = true;
+    reset.disabled = true;
+    loadingText.textContent = "Preparing landing gear model...";
+    const gltf = await Promise.race([
+      loadProjectModel(createGLTFLoader(), "./assets/Landing_Gear.glb", "Landing gear", (status) => {
+        loadingText.textContent = `${status}...`;
+      }),
+      new Promise((resolve, reject) => {
+        timeoutId = window.setTimeout(() => reject(new Error("Landing gear model loading timed out.")), 20000);
+      }),
+    ]);
+    window.clearTimeout(timeoutId);
+    const root = new THREE.Group();
+    root.add(gltf.scene);
+    gltf.scene.traverse((object) => {
+      if (!object.isMesh) return;
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      materials.forEach((material) => {
+        if (!material) return;
+        if ("metalness" in material) material.metalness = Math.min(material.metalness, 0.12);
+        if ("roughness" in material) material.roughness = Math.max(material.roughness, 0.58);
+      });
+    });
+    state.scene.add(root);
+    state.roots = [root];
+    fitProjectModelToViewport(state, root, 0.88);
+    state.ready = true;
+    loading.hidden = true;
+    reset.disabled = false;
+    reset.hidden = false;
+    renderSingleProjectModel(state);
+  } catch (loadError) {
+    window.clearTimeout(timeoutId);
+    console.error("Landing gear preview unavailable:", loadError);
+    if (errorDetail) errorDetail.textContent = loadError?.message ? `(${loadError.message})` : "";
+    if (state) state.ready = false;
+    loading.hidden = true;
+    error.hidden = false;
+    reset.disabled = true;
+    reset.hidden = true;
+  }
+}
+
+function installLandingGearPreview() {
+  const card = document.querySelector("#gear-feature-card");
+  const toggle = document.querySelector("#gear-view-toggle");
+  const retry = document.querySelector("#gear-retry");
+  const error = document.querySelector("#gear-error");
+  const errorDetail = document.querySelector("#gear-error-detail");
+  const loading = document.querySelector("#gear-loading");
+  const loadingText = document.querySelector("#gear-loading-text");
+  const reset = document.querySelector("#gear-reset");
+  if (!card || !toggle || !retry || !error || !loading || !loadingText || !reset) return;
+  const reveal = () => {
+    card.classList.add("is-model-preview-active");
+    void startLandingGearViewer();
+  };
+  card.addEventListener("pointerenter", reveal);
+  card.addEventListener("pointerleave", () => {
+    if (toggle.getAttribute("aria-pressed") !== "true" && !card.matches(":focus-within")) {
+      card.classList.remove("is-model-preview-active");
+    }
+  });
+  card.addEventListener("focusin", reveal);
+  card.addEventListener("focusout", (event) => {
+    if (!card.contains(event.relatedTarget) && !card.matches(":hover") && toggle.getAttribute("aria-pressed") !== "true") {
+      card.classList.remove("is-model-preview-active");
+    }
+  });
+  toggle.addEventListener("click", () => {
+    const selected = toggle.getAttribute("aria-pressed") !== "true";
+    toggle.setAttribute("aria-pressed", String(selected));
+    toggle.textContent = selected ? "SHOW DRAWING" : "VIEW 3D MODEL";
+    card.classList.toggle("is-model-selected", selected);
+    if (selected) reveal();
+  });
+  retry.addEventListener("click", () => {
+    landingGearViewerStarted = false;
+    if (errorDetail) errorDetail.textContent = "";
+    error.hidden = true;
+    loadingText.textContent = "Preparing landing gear model...";
+    loading.hidden = false;
+    void startLandingGearViewer();
+  });
+  reset.addEventListener("click", () => resetProjectCamera("gear-viewer"));
+}
 function resetProjectCamera(viewerId) {
   const state = projectViewerStates.find((entry) => entry.viewer.id === viewerId);
   if (!state?.savedCamera || !state.savedTarget) return;
@@ -1185,6 +1371,9 @@ installFlightForgeSlideshow();
 
 observeProjectViewer(document.querySelector("#propeller-viewer"), startPropellerViewer);
 observeProjectViewer(document.querySelector("#uav-viewer"), startUavViewer);
+installStlProjectViewer("aircraft1-viewer", "./assets/other_projects/Aircrafts_andCAD/Aircraft1_preview.stl", "Aircraft 1");
+installStlProjectViewer("aircraft2-viewer", "./assets/other_projects/Aircrafts_andCAD/Aircraft2_preview.stl", "Aircraft 2");
+installLandingGearPreview();
 observeAircraftViewer(document.querySelector("#aircraft-stage"));
 window.addEventListener("pagehide", disposeProjectViewers);
 
@@ -1775,7 +1964,7 @@ async function getPdf(url) {
   return pdfDocuments.get(url);
 }
 
-document.querySelectorAll(".drawing-card").forEach((card) => {
+document.querySelectorAll("[data-pdf]").forEach((card) => {
   const url = card.dataset.pdf;
   card.addEventListener("click", async () => {
     activePage = 1;

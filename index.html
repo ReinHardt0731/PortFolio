@@ -253,11 +253,11 @@
 
       <section id="work" class="work-section section-wrap">
         <div class="section-heading">
-          <div><p class="eyebrow">01 — TECHNICAL DRAWINGS</p><h2>Designed to be <span>understood.</span></h2></div>
-          <p class="section-note">Browse the drawings that show the aircraft form, structure, and key details.</p>
+          <div><p class="eyebrow">01 — CAD PROJECTS</p><h2>Designed to be <span>understood.</span></h2></div>
+          <p class="section-note">Explore aircraft models, mechanisms, and component drawings through interactive views and detailed sheets.</p>
         </div>
-        <div id="drawings" class="drawings-heading"><div><p class="eyebrow">TECHNICAL DRAWINGS</p><h3>One model. Multiple views.</h3></div><span class="drawings-count">17 SHEETS <span class="count-rule"></span> PDF</span></div>
-        <nav class="drawing-jump-nav" aria-label="Jump to drawing category">
+        <div id="drawings" class="drawings-heading"><div><p class="eyebrow">CAD PROJECTS</p><h3>One model. Multiple views.</h3></div><span class="drawings-count">17 SHEETS <span class="count-rule"></span> PDF</span></div>
+        <nav class="drawing-jump-nav" aria-label="Jump to CAD project category">
           <a href="#aircraft-drawings"><span class="drawing-jump-index">01</span><span>Aircraft</span><span class="drawing-jump-count">4 sheets</span><span class="drawing-jump-arrow" aria-hidden="true">↓</span></a>
           <a href="#landing-gear-drawings"><span class="drawing-jump-index">02</span><span>Landing gear</span><span class="drawing-jump-count">1 sheet</span><span class="drawing-jump-arrow" aria-hidden="true">↓</span></a>
           <a href="#part-study-drawings"><span class="drawing-jump-index">03</span><span>Part studies</span><span class="drawing-jump-count">12 sheets</span><span class="drawing-jump-arrow" aria-hidden="true">↓</span></a>
@@ -270,10 +270,52 @@
             <button class="drawing-card" data-pdf="./assets/CAD_GAN_SideView.pdf" data-title="Gannet — Side view" type="button"><span class="drawing-preview"><img src="./assets/previews/CAD_GAN_SideView.png" alt="Dimensioned side elevation drawing of the Gannet aircraft" width="1280" height="853" loading="lazy" decoding="async"><span class="preview-open">OPEN SHEET ↗</span></span><span class="drawing-label"><span>03 / 17</span><b>Side view</b><span class="file-type">PDF</span></span></button>
             <button class="drawing-card" data-pdf="./assets/CAD_GAN_TopView.pdf" data-title="Gannet — Top view" type="button"><span class="drawing-preview"><img src="./assets/previews/CAD_GAN_TopView.png" alt="Dimensioned top plan drawing of the Gannet aircraft" width="1280" height="853" loading="lazy" decoding="async"><span class="preview-open">OPEN SHEET ↗</span></span><span class="drawing-label"><span>04 / 17</span><b>Top view</b><span class="file-type">PDF</span></span></button>
           </div>
+          <div class="cad-models-subheading"><div><p class="eyebrow">INTERACTIVE AIRCRAFT MODELS</p><h4>Explore the aircraft in 3D.</h4></div><p>Drag to orbit · scroll to zoom</p></div>
+          <div class="cad-model-gallery">
+            <article class="cad-model-card">
+              <div class="cad-model-card-heading"><span>STL / AIRCRAFT 01</span><a href="./assets/other_projects/Aircrafts_andCAD/Aircraft1.stl" download>DOWNLOAD STL ↗</a></div>
+              <div id="aircraft1-viewer" class="project-model-viewer cad-stl-viewer" aria-label="Interactive Aircraft 1 STL model">
+                <canvas id="aircraft1-viewer-canvas" aria-label="Aircraft 1 model. Drag to orbit, scroll to zoom, and right-drag to pan."></canvas>
+                <div id="aircraft1-viewer-loading" class="project-model-message" role="status" aria-live="polite"><span class="loader-ring" aria-hidden="true"></span><span id="aircraft1-viewer-loading-text">Preparing Aircraft 1 model…</span><span id="aircraft1-viewer-progress" class="viewer-loading-progress is-indeterminate" role="progressbar" aria-label="Aircraft 1 model loading" aria-valuemin="0" aria-valuemax="100"><span></span></span></div>
+                <div id="aircraft1-viewer-error" class="project-model-message project-model-error" role="alert" hidden>Aircraft 1 preview could not be loaded. <span id="aircraft1-viewer-error-detail"></span><button id="aircraft1-viewer-retry" type="button">RETRY PREVIEW</button> <a href="./assets/other_projects/Aircrafts_andCAD/Aircraft1.stl" download>Download the STL model</a></div>
+                <button id="aircraft1-viewer-reset" class="project-viewer-reset" type="button" aria-label="Reset Aircraft 1 model view" title="Reset view" disabled hidden>RESET VIEW</button>
+              </div>
+              <div class="cad-model-card-footer">DRAG TO ORBIT <i>·</i> SCROLL TO ZOOM</div>
+            </article>
+            <article class="cad-model-card">
+              <div class="cad-model-card-heading"><span>STL / AIRCRAFT 02</span><a href="./assets/other_projects/Aircrafts_andCAD/Aircraft2.stl" download>DOWNLOAD STL ↗</a></div>
+              <div id="aircraft2-viewer" class="project-model-viewer cad-stl-viewer" aria-label="Interactive Aircraft 2 STL model">
+                <canvas id="aircraft2-viewer-canvas" aria-label="Aircraft 2 model. Drag to orbit, scroll to zoom, and right-drag to pan."></canvas>
+                <div id="aircraft2-viewer-loading" class="project-model-message" role="status" aria-live="polite"><span class="loader-ring" aria-hidden="true"></span><span id="aircraft2-viewer-loading-text">Preparing Aircraft 2 model…</span><span id="aircraft2-viewer-progress" class="viewer-loading-progress is-indeterminate" role="progressbar" aria-label="Aircraft 2 model loading" aria-valuemin="0" aria-valuemax="100"><span></span></span></div>
+                <div id="aircraft2-viewer-error" class="project-model-message project-model-error" role="alert" hidden>Aircraft 2 preview could not be loaded. <span id="aircraft2-viewer-error-detail"></span><button id="aircraft2-viewer-retry" type="button">RETRY PREVIEW</button> <a href="./assets/other_projects/Aircrafts_andCAD/Aircraft2.stl" download>Download the STL model</a></div>
+                <button id="aircraft2-viewer-reset" class="project-viewer-reset" type="button" aria-label="Reset Aircraft 2 model view" title="Reset view" disabled hidden>RESET VIEW</button>
+              </div>
+              <div class="cad-model-card-footer">DRAG TO ORBIT <i>·</i> SCROLL TO ZOOM</div>
+            </article>
+          </div>
         </section>
         <section id="landing-gear-drawings" class="drawing-group gear-drawing-group" aria-labelledby="gear-drawing-title">
           <div class="drawing-group-heading"><div><p class="eyebrow">02 / MECHANISM STUDY</p><h4 id="gear-drawing-title">Landing gear, in detail.</h4></div><p>Exploded and assembled views</p></div>
-            <button class="drawing-card drawing-card-featured gear-feature-card" data-pdf="./assets/CAD2.pdf" data-title="Landing gear CAD study" type="button"><span class="drawing-preview"><img src="./assets/previews/CAD2.png" alt="Exploded and assembled technical drawing of a landing gear mechanism" width="1280" height="905" loading="lazy" decoding="async"><span class="preview-open">OPEN SHEET ↗</span></span><span class="drawing-label"><span>05 / 17</span><b>Landing gear CAD study</b><span class="file-type">PDF</span></span></button>
+          <article class="gear-feature-card" id="gear-feature-card">
+            <div class="drawing-preview gear-drawing-preview">
+              <img src="./assets/previews/CAD2.png" alt="Exploded and assembled technical drawing of a landing gear mechanism" width="1280" height="905" loading="lazy" decoding="async">
+              <div id="gear-viewer" class="project-model-viewer gear-model-viewer" aria-label="Interactive landing gear model">
+                <canvas id="gear-canvas" aria-label="Landing gear model. Drag to orbit, scroll to zoom, and right-drag to pan."></canvas>
+                <div id="gear-loading" class="project-model-message" role="status" aria-live="polite"><span class="loader-ring" aria-hidden="true"></span><span id="gear-loading-text">Preparing landing gear model…</span></div>
+                <div id="gear-error" class="project-model-message project-model-error" role="alert" hidden>Landing gear preview could not be loaded. <span id="gear-error-detail"></span><button id="gear-retry" type="button">RETRY PREVIEW</button> <a href="./assets/Landing_Gear.glb" download>Download the GLB model</a></div>
+                <button id="gear-reset" class="project-viewer-reset" type="button" aria-label="Reset landing gear model view" title="Reset view" disabled hidden>RESET VIEW</button>
+              </div>
+              <span class="preview-open gear-preview-hint" aria-hidden="true">HOVER OR SELECT TO VIEW 3D</span>
+            </div>
+            <div class="gear-feature-copy">
+              <div class="drawing-label"><span>05 / 17</span><b>Landing gear CAD study</b><span class="file-type">PDF</span></div>
+              <p>Inspect the assembled mechanism in 3D, then open the drawing sheet for the exploded and assembled views.</p>
+              <div class="gear-feature-actions">
+                <button id="gear-view-toggle" type="button" aria-controls="gear-viewer" aria-pressed="false">VIEW 3D MODEL</button>
+                <button class="gear-open-pdf" data-pdf="./assets/CAD2.pdf" data-title="Landing gear CAD study" type="button">OPEN DRAWING ↗</button>
+              </div>
+            </div>
+          </article>
           <details class="project-details gear-case-study">
             <summary class="project-details-summary">Landing gear model and drawing <span class="project-details-prompt">View details</span></summary>
             <div class="project-details-panel" inert><div class="project-details-panel-inner"><div class="project-details-body">
