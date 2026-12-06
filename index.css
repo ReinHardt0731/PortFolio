@@ -643,12 +643,24 @@ dialog::backdrop { background: rgba(5, 10, 17, .8); backdrop-filter: blur(4px); 
   .section-wrap { width: calc(100% - 36px); }
   .hero.section-wrap { padding-bottom: 20px; }
   .hero-visual { height: 100%; }
-  .hero.section-wrap::before { background: linear-gradient(180deg, rgba(8, 15, 26, .02), rgba(3, 5, 8, .42) 42%, rgba(3, 5, 8, .82) 100%); }
-.hero-copy { width: min(100%, 520px); max-width: 520px; min-width: 0; padding: 26px 18px 15px; }
+  .hero.section-wrap::before { background: linear-gradient(180deg, rgba(8, 15, 26, .02) 0%, rgba(3, 5, 8, .06) 38%, rgba(3, 5, 8, .4) 57%, rgba(3, 5, 8, .84) 100%); }
+  .hero-copy { align-self: end; width: min(100%, 520px); max-width: 520px; min-width: 0; margin: 0 auto 78px; padding: 26px 18px 18px; background: linear-gradient(180deg, rgba(8, 14, 24, 0), rgba(8, 14, 24, .78) 20%, rgba(8, 14, 24, .9)); }
   .hero h1 { font-size: clamp(38px, 12vw, 64px); }
   .hero-lede { font-size: 13px; }
   .hero-actions { flex-wrap: wrap; gap: 14px; }
-  .hero-index { right: 18px; bottom: 70px; width: min(100%, 520px); gap: 10px; justify-content: flex-end; }
+  .hero-index { right: 18px; bottom: 20px; width: min(100%, 520px); gap: 10px; justify-content: flex-end; }
+  .profile-leadership-card { padding: 20px 16px 22px; }
+  .profile-leadership-heading { align-items: flex-start; margin-bottom: 18px; }
+  .profile-leadership-heading .eyebrow { max-width: 210px; }
+  .profile-timeline-hint { margin: -8px 0 12px; }
+  .profile-timeline-scroll { overflow: visible; }
+  .profile-timeline { width: 100%; min-width: 0; }
+  .profile-timeline-years { display: none; }
+  .profile-timeline-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; min-height: 0; padding: 15px 0; }
+  .profile-affiliation-org { position: static; padding: 0 1px 2px; background: transparent; font-size: 13px; }
+  .profile-timeline-role { grid-column: 1; }
+  .profile-timeline-trigger { min-height: 62px; padding: 11px 13px; font-size: 12px; }
+  .profile-timeline-role-current .profile-timeline-trigger { box-shadow: 0 3px 0 rgba(146, 174, 48, .65); }
   .profile-section { padding-block: 40px 46px; gap: 20px; }
   .profile-intro h2 { font-size: clamp(29px, 8vw, 36px); }
   .profile-lede { font-size: 16px; }
